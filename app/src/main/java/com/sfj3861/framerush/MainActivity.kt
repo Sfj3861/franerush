@@ -144,7 +144,7 @@ private fun FrameRushScreen() {
                             modifier = Modifier.fillMaxSize(),
                             factory = { viewContext ->
                                 PlayerView(viewContext).apply {
-                                    player = player
+                                    this.player = player
                                     useController = true
                                 }
                             },
