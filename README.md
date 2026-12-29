@@ -1,15 +1,29 @@
 # FrameRush
 
-Android app for recording or importing videos and controlling playback speed through a virtual-FPS target.
+Android app built with Kotlin and Jetpack Compose.
 
-## Concept
+## Current MVP
 
-Choose a target virtual FPS (3–480). FrameRush reads the source video's nominal frame rate and derives a playback speed multiplier:
+- Record a video using the phone's camera app.
+- Import an existing video.
+- Play it inside FrameRush using AndroidX Media3.
+- Select a virtual-FPS target from 3 to 480.
+- Estimate source FPS from video metadata (fallback: 30 FPS).
+- Calculate playback speed as:
 
-`playbackSpeed = targetFps / sourceFps`
+```
+playbackSpeed = targetFps / sourceFps
+```
 
-This changes elapsed video time, not the physical refresh rate of the phone display and not the number of unique frames captured by the source.
+This changes the playback timeline: for example, a 30 FPS source with a 120 FPS target plays at 4x speed. It does **not** create new frames or change the phone display's physical refresh rate.
 
-## Status
+## Build
 
-Initial project setup. Android implementation follows in subsequent commits.
+Open the repository in Android Studio (recent version with Android Gradle Plugin 8.7.3 support), allow Gradle sync, then run the `:app` configuration on an Android device or emulator.
+
+## Current limitations
+
+- The camera recording flow uses the device's installed camera application.
+- Source FPS metadata is not present in every video; in that case FrameRush assumes 30 FPS.
+- Playback speed is currently capped at 16x for stability.
+- No APK has been built or device-tested yet.
