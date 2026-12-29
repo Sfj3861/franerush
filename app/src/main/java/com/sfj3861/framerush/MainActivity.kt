@@ -207,13 +207,17 @@ private fun FrameRushScreen() {
                             onValueChange = { targetFps = it },
                             valueRange = MIN_VIRTUAL_FPS..MAX_VIRTUAL_FPS
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf(3f, 30f, 60f, 120f, 240f, 480f).forEach { fps ->
-                                FilterChip(
-                                    selected = targetFps.roundToInt() == fps.roundToInt(),
-                                    onClick = { targetFps = fps },
-                                    label = { Text(fps.roundToInt().toString()) }
-                                )
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            listOf(listOf(3f, 30f, 60f), listOf(120f, 240f, 480f)).forEach { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    row.forEach { fps ->
+                                        FilterChip(
+                                            selected = targetFps.roundToInt() == fps.roundToInt(),
+                                            onClick = { targetFps = fps },
+                                            label = { Text(fps.roundToInt().toString()) }
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
